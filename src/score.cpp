@@ -20,6 +20,7 @@
 
 #include <cassert>
 #include <cmath>
+#include "brilliant.h"
 #include <cstdlib>
 
 #include "uci.h"
