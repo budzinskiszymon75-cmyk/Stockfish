@@ -28,6 +28,13 @@ MoveClass classify_move(
     Value bestScore
 );
 
+BrilliantMove analyze_move(
+    const Position& pos,
+    Move move,
+    Value score,
+    Value bestScore
+);
+
 bool is_brilliant_move(const BrilliantMove& move);
 
 }
