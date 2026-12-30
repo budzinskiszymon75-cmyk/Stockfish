@@ -1,12 +1,10 @@
 
 #include "brilliant.h"
 
-#include "movegen.h"
-
 namespace Stockfish {
 
 MoveClass classify_move(
-    const Position& pos,
+    const Position&,
     Move move,
     Value score,
     Value bestScore
@@ -14,19 +12,16 @@ MoveClass classify_move(
     if (!move.is_ok())
         return MoveClass::Best;
 
-    const int scoreDifference = int(bestScore) - int(score);
+    const int difference = int(bestScore) - int(score);
 
-    if (scoreDifference > 80)
+    if (difference > 80)
         return MoveClass::Best;
 
-    if (scoreDifference > 30)
+    if (difference > 30)
         return MoveClass::Great;
 
-    if (scoreDifference > 10)
+    if (difference > 10)
         return MoveClass::Tricky;
-
-    if (pos.capture_stage(move))
-        return MoveClass::Brilliant;
 
     return MoveClass::Best;
 }
