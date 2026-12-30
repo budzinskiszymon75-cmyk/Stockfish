@@ -634,4 +634,4 @@ void set_console_utf8() {
 #endif
 }
 
-}  // namespace Stockfish
+}  // namespace Brilliantfish
